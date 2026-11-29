@@ -16,11 +16,13 @@ Status: accepted direction; implementation and evidence remain in repository iss
 
 ## Shared signed build snapshot
 
-- One current signed Cargo target-directory snapshot per supported target is a bootstrap seed for both Developer environments and ephemeral CI. Both use the same Vapor restore and managed-build path. Once restored, a local workspace remains usable with the server offline; CI has a cold Vapor-managed build fallback.
+- One current signed Cargo target-directory snapshot per supported target is a bootstrap seed for both Developer environments and ephemeral CI. Both use the same Vapor restore and managed-build path. Once restored, a local workspace remains usable with the server offline; CI has a cold Vapor-managed build fallback. No supported target is configured or published yet.
 - Build Cache Server owns opaque snapshot bytes, signature/identity verification, atomic promotion, and factual availability. Platform owns candidate scheduling/execution and durable build-operation state. Vapor owns identity evaluation, safe restore, local diagnostics, source/tool policy, and Cargo invocation.
 - Desired, building, and last-published identities may temporarily differ. A new candidate never removes the last verified publication before successful validation and atomic promotion. Build-operation status is not snapshot status.
 - Keep compatibility strict and publication simple: no historical snapshot pool, branch-specific snapshot selection, continuous sync, workspace policy in the cache server, or distributed per-compile cache. Source/build provenance should be recorded, but do not automatically make source branch or commit a compatibility selector; Cargo may invalidate changed units after restore.
-- Exclude physical runner ID, username, home, and checkout path from compatibility identity. Target triple and lockfiles alone do not prove portability. Host ABI, build-script environment, toolchain, recipe, and relevant Cargo inputs require empirical validation. Cargo fingerprint invalidation is safe loss of reuse, not presumed corruption.
+- Exclude physical runner ID, username, home, checkout path, and CI job ID from compatibility identity. The builder-environment digest describes stable artifact-relevant inputs, tolerates different ephemeral instances of a compatible environment, and distinguishes unsupported host ABI/tool inputs. Target triple and lockfiles alone do not prove portability.
+- A Cargo target directory can contain host-built build-script and proc-macro outputs, especially during cross-compilation. Test those outputs across distinct compatible builder instances and establish that Cargo safely reuses or invalidates them before production publication; encode or partition host-specific artifacts only if evidence requires it.
+- Cargo fingerprint invalidation is safe loss of reuse, not presumed corruption. Measure actual reuse and setup time; do not assume path or timestamp normalization guarantees portability.
 - Do not ship an sccache/WebDAV compiler-result lane unless portability measurements identify a specific Cargo-target-snapshot gap that it uniquely solves.
 
 ## Work owners and evidence
@@ -29,9 +31,9 @@ Status: accepted direction; implementation and evidence remain in repository iss
 - [Vapor #4](https://github.com/GHF-Studios/Vapor/issues/4): managed Git for Developer source bootstrap; related to Client #3 but not a Player gate.
 - [Vapor-Platform-Server #3](https://github.com/GHF-Studios/Vapor-Platform-Server/issues/3): candidate orchestration and atomic publication through Build Cache.
 - [Vapor-Client #12](https://github.com/GHF-Studios/Vapor-Client/issues/12): one restore/build API for Developer setup and ephemeral CI; the approved runner Git seed remains temporary.
-- [Vapor-Client #13](https://github.com/GHF-Studios/Vapor-Client/issues/13): queued empirical portability and performance evidence across distinct clean machines.
+- [Vapor-Client #13](https://github.com/GHF-Studios/Vapor-Client/issues/13): queued empirical portability and performance evidence across distinct clean machines; blocked by Client #12 and Platform-Server #3 until a real snapshot can be restored.
 
-The portability gate compares cold build against download, verification, extraction, and post-restore build; records actual reuse/invalidation; tests a source edit and offline use; and smoke-checks correctness on every declared target baseline. Extend Linux distribution coverage only when the support contract includes it. Accept partial reuse when total setup improves; do not invent thresholds before measuring a cold baseline.
+The portability gate compares cold build against download, verification, extraction, and post-restore build; records actual reuse/invalidation; tests a source edit and offline use; and smoke-checks correctness on every declared target baseline. CI must use different compatible runner instances through the same restore path. Extend Linux distribution coverage only when the support contract includes it. Accept partial reuse when total setup improves; do not invent thresholds before measuring a cold baseline.
 
 ## Out of scope for this decision
 
