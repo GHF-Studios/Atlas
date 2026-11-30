@@ -15,7 +15,7 @@ The Build Cache Server's storage and verification boundary stays separate from c
 ## Boundaries and deferred work
 
 - Player delivery must not wait on Developer tools or a build snapshot.
-- A completed Developer workspace must not require the Build Cache to stay online; offline continuation and cold-build fallback are intended acceptance behaviors, not yet end-to-end verified.
+- After initialization, a Developer workspace must not depend on Build Cache availability. A missing or invalid seed should permit a managed cold build. These are acceptance behaviors, not end-to-end verified; this does not promise that all Cargo dependency sources are locally available offline.
 - Platform Server disaster recovery/bootstrap is separate from the Vapor Client installer and is outside this immediate program.
 - Do not add sccache, branch-specific snapshots, continuous cache sync, or broad root-command selector work without evidence and a deliberate scope update.
 - Existing chapter order is historical context, not schedule. The active issue graph and current evidence are authoritative.
