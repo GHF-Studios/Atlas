@@ -31,6 +31,7 @@ Independent read-only reviews confirm the ownership split and recommend keeping 
 ## Primary sources
 
 - [Client #3 — standalone releases](https://github.com/GHF-Studios/Vapor-Client/issues/3)
-- [Vapor #4 — managed Git bootstrap](https://github.com/GHF-Studios/Vapor/issues/4)
 - [Client #12 — shared snapshots](https://github.com/GHF-Studios/Vapor-Client/issues/12)
 - [Client #13 — portability measurement](https://github.com/GHF-Studios/Vapor-Client/issues/13)
+- [Vapor #4 — managed Git bootstrap](https://github.com/GHF-Studios/Vapor/issues/4)
+- [Platform Server #3 — candidate orchestration](https://github.com/GHF-Studios/Vapor-Platform-Server/issues/3)
