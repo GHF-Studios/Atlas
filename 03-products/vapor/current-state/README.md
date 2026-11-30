@@ -6,7 +6,7 @@
 
 - The standalone Vapor release workflow runs on Client dev. Run [#39](https://github.com/GHF-Studios/Vapor-Client/actions/runs/46150240859) built and staged Linux and Windows payloads, then passed package validation. It skipped signing/publication because that is restricted to main; that run published no stable release.
 - The download feed still serves 0.5.0-pre-alpha-0.1.1. Linux install, repair, uninstall, and reinstall of that release were confirmed. Linux update and the new Windows candidate's install/update/repair/uninstall remain unproven.
-- Client #3 remains open and active. Its gates are a signed release on the public feed and verified install/update/repair/uninstall lifecycle on both platforms. Player setup and launch do not require Steam, Git, or Build Cache.
+- Client #3 remains open and active. Its gates are a signed release on the public feed and verified install/update/repair/uninstall lifecycle on both platforms. Vapor's standalone Player setup does not require Steam, Git, or Build Cache; launching the Steam-delivered Loo-Cast composition still uses Steam.
 
 ## Developer setup and managed tools
 
